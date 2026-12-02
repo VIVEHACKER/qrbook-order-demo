@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>학원별 QR 교재 주문몰 · 시연판</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="pg-index">
+<div id="app"></div>
+<div class="boot">
+<p><b>시연판을 여는 중입니다.</b></p>
+<p>이 화면은 가상 데이터로 만든 시연판입니다. 학원에 QR 하나를 나눠 주면 학부모가 휴대폰으로 지정 교재를 주문하고, 총판은 학원별·교재별 집계표로 출판사 발주와 학원 배분을 합니다. 학부모 주문 화면과 총판 관리자 화면을 오가며 학원 등록부터 QR, 주문, 집계표, 배송 상태 입력, 반품과 환불, 다시 조회까지 직접 눌러 볼 수 있습니다. 실제 결제나 문자 발송은 일어나지 않습니다. 시연을 마친 뒤 상단의 '처음 상태로'를 누르면 가상 데이터가 처음 모습으로 돌아갑니다.</p>
+</div>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  "use strict";
+  var A = window.QBApp;
+  var esc = A.esc;
+  var S = A.load();
+  var live = S.academies.filter(function (a) { return a.active; });
+  var first = live[0];
+  var links = S.academies.map(function (a) {
+    return '<li><a class="ix-ac" href="order.html?a=' + encodeURIComponent(a.code) + '"><b>' + esc(a.name) + '</b><span class="muted">코드 ' + esc(a.code) + (a.active ? "" : " · 사용 중지") + (a.parcel ? " · 택배 허용" : " · 학원 수령") + "</span></a></li>";
+  }).join("");
+  document.getElementById("app").innerHTML = A.band("index") +
+    '<main class="ix" id="main">' +
+    '<p class="ix-k">교재 주문몰 시연판 · 가상 데이터</p>' +
+    '<h1>학원별 QR로 받는 교재 주문몰</h1>' +
+    '<p class="lead">학원에 QR 하나를 나눠 주면 학부모가 휴대폰으로 지정 교재를 주문하고, 총판은 학원·교재별 집계표로 발주와 배분을 합니다. 아래 두 화면을 오가며 직접 눌러 보세요.</p>' +
+    '<div class="roles cards">' +
+    '<a class="role" href="' + (first ? "order.html?a=" + encodeURIComponent(first.code) : "order.html") + '"><span class="role-k">학부모 화면</span><b>교재 주문 웹</b><span>QR로 여는 화면입니다. 학년과 강좌를 고르고 필수 교재를 한 번에 담아 주문합니다. 휴대폰 화면에 맞췄습니다.</span><span class="role-go">' + (first ? esc(first.name) + " 주문 화면 열기" : "주문 화면 열기") + "</span></a>" +
+    '<a class="role" href="admin.html#/academies"><span class="role-k">총판 화면</span><b>관리자</b><span>학원 등록과 QR, 주문 집계, 결제·환불, 배송 상태, 교재 가격을 관리합니다. PC와 태블릿에 맞췄습니다.</span><span class="role-go">관리자 화면 열기</span></a>' +
+    "</div>" +
+    '<section class="tour"><h2 class="sec-h">5분 둘러보기</h2><ol class="tour-list">' +
+    "<li><b>학원 등록</b><span>관리자 → 학원 → 학원 등록. 저장하면 코드·주문 주소·QR이 바로 나옵니다.</span></li>" +
+    "<li><b>강좌와 교재</b><span>학원 상세에서 강좌를 추가하고 교재를 검색해 붙이거나, 다른 학원 강좌를 복사합니다.</span></li>" +
+    "<li><b>학부모 주문</b><span>주문 주소를 열어 학년·강좌 → 필수 교재 담기 → 주문서 → 모의 결제까지 갑니다.</span></li>" +
+    "<li><b>집계표 확인</b><span>관리자 → 주문 집계에 방금 들어온 주문이 '새 주문'으로 뜹니다.</span></li>" +
+    "<li><b>배송과 반품</b><span>배송 상태를 바꾸고, 주문 화면에서 반품을 접수한 뒤 관리자에서 부분 환불합니다.</span></li>" +
+    "<li><b>다시 조회</b><span>주문 화면의 내 주문·주문 조회에 배송 상태와 환불 내역이 그대로 보입니다.</span></li>" +
+    "</ol></section>" +
+    '<section class="ix-list"><h2 class="sec-h">시연용 학원 주문 주소</h2><ul class="ix-acs">' + links + "</ul></section>" +
+    "</main>" + A.bizFooter();
+})();
+</script>
+</body>
+</html>
